@@ -1,45 +1,41 @@
 
-import React from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faStarHalfStroke, faHandSparkles, faHome } from "@fortawesome/free-solid-svg-icons";
-import { Link } from "react-router-dom";
+import React from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faStarHalfStroke, faHandSparkles, faHome } from '@fortawesome/free-solid-svg-icons';
+import { Link } from 'react-router-dom';
 
 const Categories = () => {
-  try {
-    return (
-      <ul
-        style={{
-          listStyleType: "none",
-          padding: 0,
-          display: "flex",
-          flexDirection: "row",
-          alignItems: "flex-start",
-        }}
-      >
-        <li className="text-white" style={{ marginRight: "10px" }}>
-          <Link to={"/"}>
-            <FontAwesomeIcon icon={faHome} className="mr-2" />
-            Inicio
-          </Link>
-        </li>
-        <li className="text-white" style={{ marginRight: "10px" }}>
-          <Link to={"/category/makeup"}>
-            <FontAwesomeIcon icon={faStarHalfStroke} className="mr-2" />
-            Makeup
-          </Link>
-        </li>
-        <li className="text-white">
-          <Link to={"/category/nails"}>
-            <FontAwesomeIcon icon={faHandSparkles} className="mr-2" />
-            Nails
-          </Link>
-        </li>
-      </ul>
-    );
-  } catch (error) {
-    console.log("Error en Categories component:", error);
-    return <p>Ocurrió un error al cargar las categorías.</p>;
-  }
+  return (
+    <ul className="flex flex-wrap items-center gap-3 text-sm font-medium text-slate-600">
+      <li>
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 rounded-full border border-transparent px-3 py-1.5 transition hover:border-slate-200 hover:bg-slate-100"
+        >
+          <FontAwesomeIcon icon={faHome} />
+          Inicio
+        </Link>
+      </li>
+      <li>
+        <Link
+          to="/category/makeup"
+          className="inline-flex items-center gap-2 rounded-full border border-transparent px-3 py-1.5 transition hover:border-slate-200 hover:bg-slate-100"
+        >
+          <FontAwesomeIcon icon={faStarHalfStroke} />
+          Makeup
+        </Link>
+      </li>
+      <li>
+        <Link
+          to="/category/nails"
+          className="inline-flex items-center gap-2 rounded-full border border-transparent px-3 py-1.5 transition hover:border-slate-200 hover:bg-slate-100"
+        >
+          <FontAwesomeIcon icon={faHandSparkles} />
+          Nails
+        </Link>
+      </li>
+    </ul>
+  );
 };
 
 export default Categories;

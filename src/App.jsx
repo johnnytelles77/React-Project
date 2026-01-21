@@ -51,10 +51,10 @@ import { CarritoProvider } from './context/CartContext.jsx';
 import { ToastContainer } from 'react-toastify';
 
 const App = () => {
-  try {
-    return (
-      <BrowserRouter>
-        <CarritoProvider>
+  return (
+    <BrowserRouter>
+      <CarritoProvider>
+        <div className="min-h-screen bg-slate-50 text-slate-900">
           <NavBar />
           <ToastContainer />
           <Routes>
@@ -66,13 +66,10 @@ const App = () => {
             <Route path="*" element={<NotFound />} />
           </Routes>
           <Footer />
-        </CarritoProvider>
-      </BrowserRouter>
-    );
-  } catch (error) {
-    console.log('Error en la aplicación:', error);
-    return <p>Ocurrió un error en la aplicación. Por favor, inténtalo de nuevo más tarde.</p>;
-  }
+        </div>
+      </CarritoProvider>
+    </BrowserRouter>
+  );
 };
 
 export default App;
